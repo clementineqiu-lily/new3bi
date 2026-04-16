@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>新三国·正经人格测试 | 职场心理评估</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', 'Roboto', 'Microsoft YaHei', 'PingFang SC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 30px 20px;
+            color: #1e2a32;
+        }
+
+        /* 测试卡片容器 */
+        .test-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* 头部 - 正经风格 */
+        .test-header {
+            background: #2c3e4e;
+            padding: 28px 32px;
+            color: white;
+            border-bottom: 4px solid #e67e22;
+        }
+
+        .test-header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .test-header p {
+            margin-top: 8px;
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e67e22;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        /* 进度条区域 */
+        .progress-panel {
+            padding: 16px 32px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .q-counter {
+            background: #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1e293b;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            min-width: 150px;
+            height: 8px;
+            background: #cbd5e1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #e67e22;
+            border-radius: 20px;
+            transition: width 0.25s ease;
+        }
+
+        .answered-note {
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        /* 题目区域 */
+        .quiz-area {
+            padding: 32px;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 28px;
+            color: #0f172a;
+            border-left: 5px solid #e67e22;
+            padding-left: 20px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 40px;
+        }
+
+        .option {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 60px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1e293b;
+        }
+
+        .option:hover {
+            background: #fef9f0;
+            border-color: #e67e22;
+            transform: translateX(4px);
+        }
+
+        .option-prefix {
+            background: #f1f5f9;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            font-weight: 800;
+            color: #e67e22;
+            font-size: 1.2rem;
+        }
+
+        .option.selected {
+            background: #fef5e7;
+            border-color: #e67e22;
+            box-shadow: 0 2px 8px rgba(230,126,34,0.15);
+        }
+
+        .option.selected .option-prefix {
+            background: #e67e22;
+            color: white;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            color: #1e293b;
+        }
+
+        .nav-btn.primary {
+            background: #e67e22;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.primary:hover {
+            background: #d35400;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* 结果区 正经开场然后反转 */
+        .result-area {
+            padding: 32px;
+            background: #fef9f0;
+            border-top: 2px solid #f1d5b5;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 28px;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+
+        .result-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #e67e22;
+            margin-bottom: 12px;
+        }
+
+        .role-name {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #2c3e4e;
+            margin: 16px 0;
+        }
+
+        .role-desc {
+            background: #fef5e7;
+            padding: 20px;
+            border-radius: 28px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            text-align: left;
+            margin: 20px 0;
+            border-left: 6px solid #e67e22;
+        }
+
+        .role-stats {
+            font-size: 0.85rem;
+            color: #5b6e8c;
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 40px;
+            margin: 16px 0;
+        }
+
+        .restart-btn {
+            background: #2c3e4e;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1rem;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 12px;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 16px;
+            background: #f1f5f9;
+            color: #5b6e8c;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-area { padding: 20px; }
+            .question-text { font-size: 1.3rem; }
+            .role-name { font-size: 2rem; }
+            .option { padding: 10px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="test-wrapper" id="app">
+    <div class="test-header">
+        <h1>🧠 职业人格综合评估 · SBPI</h1>
+        <p>战略行为与潜力指数测评 | 基于领导力模型</p>
+        <div class="badge">✔ 权威 · 客观 · 科学</div>
+    </div>
+    <div id="dynamicContent">
+        <!-- 动态渲染题目或结果 -->
+    </div>
+    <div class="footer-note">
+        © 职场心理研究院 | 本测试共20题 结果自动生成
+    </div>
+</div>
+
+<script>
+    // ---------- 角色库（基于新三国抽象人格，但伪装成正经测评后反转）----------
+    const ROLES = {
+        caocao: { 
+            name: "🎭 曹操 · 战略家型", 
+            desc: "【正经报告】您具备极强的决策力与权力意志，善于在复杂局势中抓住机遇，有枭雄潜质。然而……<br><br>🎬 《新三国》灵魂附体：您其实是「曹·盖饭·操」！口头禅「不可能，绝对不可能！」「我爱死他了」。职场中你爱盖饭，更爱人妻（梗）。经典场景：一边跳舞一边大笑「接着奏乐接着舞」，宁教我负天下人。你的人生BGM是曹操盖饭Remix，永远自信爆棚。" 
+        },
+        liubei: { 
+            name: "🍃 刘备 · 仁德领袖型", 
+            desc: "【正经报告】您情商卓越，擅长凝聚人心，以柔克刚，具有极高的人格魅力与韧性。但别高兴太早……<br><br>🎬 《新三国》揭露真相：您其实是「刘·蹦迪·备」！名言「我打了一辈子仗，就不能享受享受吗？接着奏乐接着舞！」摔阿斗专业户，哭戏影帝。你以为你很仁义，实际你只是爱开party，兄弟如手足，女人如衣服，没事就哭。" 
+        },
+        guanyu: { 
+            name: "🍒 关羽 · 忠义威猛型", 
+            desc: "【正经报告】您重信守诺，自尊心强，有极高的原则性与威慑力，是团队中不可撼动的支柱。<br><br>🎬 新三国基因注入：您其实是「关·二弟天下无敌·羽」！最出圈BGM《关羽之歌》为你响起。口头禅「我二弟天下无敌！」「你过得了我吗？」红脸B王，死要面子，过五关斩六将全凭气场。当你释怀一笑，全世界都懂了。你的人生主题：释怀了，都释怀了。" 
+        },
+        zhangfei: { 
+            name: "🐯 张飞 · 勇猛率真型", 
+            desc: "【正经报告】您执行力爆表，直来直去，是团队中最可靠的行动派，不畏强权。<br><br>🎬 抽象化身后：您是「张·俺也一样·飞」！当阳桥一声吼，手机屏幕震碎。口头禅「俺也一样！」「三姓家奴休走！」喝酒断片，率真可爱，最终因为打部下被割头，悲剧又搞笑。你的测试结果一出来，只想大喊「俺也一样！」" 
+        },
+        simayi: { 
+            name: "🐺 司马懿 · 隐忍谋略型", 
+            desc: "【正经报告】您城府极深，忍耐力超群，擅长长期博弈，笑到最后才是赢家。<br><br>🎬 新三国の老六：您其实是「司马·女装·懿」！忍界之神，装病第一。名言「挥剑一次，磨剑十年」。活活熬死诸葛亮，最后篡位。职场中你就是那个看着同事内卷自己养生的老狐狸，口头禅：「不急，再等等。」" 
+        },
+        zhuge: { 
+            name: "🎤 诸葛亮 · 智慧全能型", 
+            desc: "【正经报告】您智商超群，运筹帷幄，善于用智谋解决问题，是团队的军师担当。<br><br>🎬 新三国的真相：您其实是「诸葛·厚颜无耻·亮」！「我从未见过如此厚颜无耻之人！」空城计摇滚退敌，骂王朗鬼畜素材。你以为你智慧，其实你只是键盘侠王者，每天扇扇子装逼。草船借箭全靠东风快递。" 
+        },
+        lvbu: { 
+            name: "🏹 吕布 · 战力天花板型", 
+            desc: "【正经报告】您个人能力极强，渴望被认可，行动力一流，但人际关系需加强。<br><br>🎬 新三国抽象鉴定：您是「吕·我的貂蝉·布」！三姓战神，智力地板砖。「我的貂蝉在哪里？」干爹杀手，最后被刘备补刀。你武力值100，但经常做出迷惑操作。你的口头禅「我有赤兔，谁能挡我！」然后下一秒就被吊白门楼。" 
+        },
+        sunquan: { 
+            name: "🌊 孙权 · 制衡管理型", 
+            desc: "【正经报告】您善于平衡各方势力，精于资源整合，有守成之君的风范。<br><br>🎬 新三国梗王形态：您是「孙·十万·权」！合肥战神，送人头专业户。名言「此非将军之过也」，紫髯碧眼，日常纠结「战还是降」，最后总会送十万大军。你的职场人设：甩锅小能手，嘴上制衡，实际躺平。" 
+        }
+    };
+
+    const ROLE_KEYS = ['caocao', 'liubei', 'guanyu', 'zhangfei', 'simayi', 'zhuge', 'lvbu', 'sunquan'];
+
+    // ---------- 20道正经题目 (每个选项对应角色，并且表面正经，内核全是新三国梗) ----------
+    const QUESTIONS = [
+        { text: "您认为，在职场中作为领导者，最核心的素质是什么？", options: [
+            { text: "知人善任，善于听取不同意见", role: "liubei" },
+            { text: "以身作则，与下属同甘共苦", role: "zhangfei" },
+            { text: "深谋远虑，谋定而后动", role: "zhuge" },
+            { text: "杀伐果断，关键时刻敢于决策", role: "caocao" }
+        ] },
+        { text: "当您的团队面临重大危机时，您通常会：", options: [
+            { text: "召开会议，集思广益寻找解决方案", role: "sunquan" },
+            { text: "身先士卒，冲在第一线解决问题", role: "lvbu" },
+            { text: "冷静分析局势，等待最佳时机反击", role: "simayi" },
+            { text: "迅速止损，必要时舍弃部分利益", role: "caocao" }
+        ] },
+        { text: "您如何看待“规则”与“结果”之间的关系？", options: [
+            { text: "规则是为人服务的，必要时可以变通", role: "caocao" },
+            { text: "遵守规则是做人的底线，不容妥协", role: "guanyu" },
+            { text: "成大事者不拘小节，结果才是硬道理", role: "lvbu" },
+            { text: "规则需要尊重，但特殊情况特殊处理", role: "sunquan" }
+        ] },
+        { text: "在人际交往中，您最看重对方的哪种品质？", options: [
+            { text: "忠诚可靠，一诺千金", role: "guanyu" },
+            { text: "才华横溢，有真才实学", role: "zhuge" },
+            { text: "坦诚相待，不耍心机", role: "zhangfei" },
+            { text: "志同道合，有共同目标", role: "liubei" }
+        ] },
+        { text: "当您与合作伙伴产生分歧时，您的处理方式是：", options: [
+            { text: "坦诚沟通，争取达成共识", role: "liubei" },
+            { text: "各退一步，寻求折中方案", role: "sunquan" },
+            { text: "坚持己见，用事实证明自己是对的", role: "guanyu" },
+            { text: "暂时搁置，寻找第三方协调", role: "simayi" }
+        ] },
+        { text: "您认为成功最重要的因素是：", options: [
+            { text: "机遇与运气", role: "sunquan" },
+            { text: "人脉与资源", role: "liubei" },
+            { text: "坚持与努力", role: "zhangfei" },
+            { text: "智慧与谋略", role: "zhuge" }
+        ] },
+        { text: "面对强大的竞争对手，您的策略是：", options: [
+            { text: "正面交锋，用实力说话", role: "lvbu" },
+            { text: "避其锋芒，寻找其弱点", role: "simayi" },
+            { text: "联合他人，形成合力", role: "liubei" },
+            { text: "韬光养晦，等待时机", role: "caocao" }
+        ] },
+        { text: "您如何看待“野心”这个词？", options: [
+            { text: "野心是推动进步的动力", role: "caocao" },
+            { text: "野心要适度，过犹不及", role: "sunquan" },
+            { text: "野心需要有实力支撑", role: "zhuge" },
+            { text: "野心往往会害了自己", role: "lvbu" }
+        ] },
+        { text: "在工作中，您更欣赏哪种类型的下属？", options: [
+            { text: "执行力强，令行禁止", role: "zhangfei" },
+            { text: "有主见，敢于提出不同意见", role: "zhuge" },
+            { text: "勤奋踏实，任劳任怨", role: "liubei" },
+            { text: "灵活变通，善于解决问题", role: "simayi" }
+        ] },
+        { text: "当您犯了错误时，您会：", options: [
+            { text: "坦然承认，及时改正", role: "liubei" },
+            { text: "寻找原因，避免再犯", role: "zhuge" },
+            { text: "尽量补救，减少损失", role: "caocao" },
+            { text: "分析责任，吸取教训", role: "simayi" }
+        ] },
+        { text: "您认为理想的团队氛围应该是：", options: [
+            { text: "严肃紧张，目标明确", role: "caocao" },
+            { text: "轻松活泼，自由交流", role: "liubei" },
+            { text: "兄友弟恭，亲如一家", role: "guanyu" },
+            { text: "各司其职，权责分明", role: "sunquan" }
+        ] },
+        { text: "面对突发状况，您的第一反应是：", options: [
+            { text: "保持冷静，评估形势", role: "simayi" },
+            { text: "立即行动，控制局面", role: "zhangfei" },
+            { text: "寻求帮助，调动资源", role: "sunquan" },
+            { text: "制定预案，按计划执行", role: "zhuge" }
+        ] },
+        { text: "您如何看待“妥协”这种行为？", options: [
+            { text: "妥协是智慧，不是软弱", role: "simayi" },
+            { text: "原则问题绝不妥协", role: "guanyu" },
+            { text: "妥协是为了更大的利益", role: "caocao" },
+            { text: "视情况而定，没有标准答案", role: "liubei" }
+        ] },
+        { text: "您认为人生最大的敌人是：", options: [
+            { text: "自己", role: "zhuge" },
+            { text: "时间", role: "simayi" },
+            { text: "命运", role: "sunquan" },
+            { text: "对手", role: "lvbu" }
+        ] },
+        { text: "当您感到压力过大时，您会：", options: [
+            { text: "找朋友倾诉", role: "liubei" },
+            { text: "独自消化", role: "simayi" },
+            { text: "转移注意力", role: "caocao" },
+            { text: "迎难而上", role: "zhangfei" }
+        ] },
+        { text: "您认为什么样的领导最值得追随？", options: [
+            { text: "有能力带你成功的", role: "caocao" },
+            { text: "有魅力让你信服的", role: "liubei" },
+            { text: "有格局让你成长的", role: "zhuge" },
+            { text: "有胸怀包容你的", role: "guanyu" }
+        ] },
+        { text: "在决策时，您更依赖：", options: [
+            { text: "理性分析", role: "zhuge" },
+            { text: "直觉判断", role: "lvbu" },
+            { text: "他人建议", role: "sunquan" },
+            { text: "过往经验", role: "simayi" }
+        ] },
+        { text: "您如何看待“失败”？", options: [
+            { text: "失败是成功之母", role: "liubei" },
+            { text: "失败说明方法不对", role: "caocao" },
+            { text: "失败需要总结教训", role: "zhuge" },
+            { text: "失败有时是天意", role: "sunquan" }
+        ] },
+        { text: "您认为人生最重要的是：", options: [
+            { text: "实现自我价值", role: "lvbu" },
+            { text: "获得他人认可", role: "guanyu" },
+            { text: "享受生活过程", role: "liubei" },
+            { text: "承担责任义务", role: "caocao" }
+        ] },
+        { text: "最后，请选择一句您最喜欢的人生格言：", options: [
+            { text: "“天行健，君子以自强不息”", role: "zhangfei" },
+            { text: "“海纳百川，有容乃大”", role: "sunquan" },
+            { text: "“谋事在人，成事在天”", role: "zhuge" },
+            { text: "“宁教我负天下人，休教天下人负我”", role: "caocao" }
+        ] }
+    ];
+
+    // 确保20题
+    if(QUESTIONS.length !== 20) console.warn("题目数量不对");
+
+    // 状态
+    let currentIndex = 0;
+    let userSelections = new Array(QUESTIONS.length).fill(null); // 存储选中的选项索引
+    let showResult = false;
+
+    const container = document.getElementById('dynamicContent');
+
+    // 渲染主逻辑
+    function render() {
+        if (showResult) {
+            renderResult();
+        } else {
+            renderQuestion();
+        }
+    }
+
+    // 计算最终角色 (得分最高，并列随机)
+    function computeFinalRole() {
+        const scoreMap = {};
+        ROLE_KEYS.forEach(key => scoreMap[key] = 0);
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const selectedIdx = userSelections[i];
+            if (selectedIdx !== null) {
+                const opt = QUESTIONS[i].options[selectedIdx];
+                const roleKey = opt.role;
+                if (scoreMap[roleKey] !== undefined) scoreMap[roleKey]++;
+                else scoreMap['caocao']++;
+            }
+        }
+        let maxScore = -1;
+        let topRoles = [];
+        for (let key of ROLE_KEYS) {
+            if (scoreMap[key] > maxScore) {
+                maxScore = scoreMap[key];
+                topRoles = [key];
+            } else if (scoreMap[key] === maxScore) {
+                topRoles.push(key);
+            }
+        }
+        const finalKey = topRoles[Math.floor(Math.random() * topRoles.length)];
+        return { roleKey: finalKey, roleData: ROLES[finalKey], scoreBoard: scoreMap };
+    }
+
+    function renderResult() {
+        const { roleKey, roleData, scoreBoard } = computeFinalRole();
+        // 整一个小彩蛋显示成分
+        const compDesc = Object.entries(scoreBoard).map(([k, v]) => `${ROLES[k].name.split('·')[1] || ROLES[k].name}: ${v}题`).join(' · ');
+        const html = `
+            <div class="quiz-area" style="background:#fef9f0;">
+                <div class="progress-panel" style="background:#fff4e6;">
+                    <span class="q-counter">✅ 测评完成</span>
+                    <div class="progress-bar-container"><div class="progress-fill" style="width:100%"></div></div>
+                    <span class="answered-note">20/20 权威分析</span>
+                </div>
+                <div class="result-area" style="padding:0; background:transparent;">
+                    <div class="result-card">
+                        <div class="result-title">⚡ 职业人格分析报告 ⚡</div>
+                        <div class="role-name">${roleData.name}</div>
+                        <div class="role-desc">
+                            ${roleData.desc}
+                        </div>
+                        <div class="role-stats">
+                            🧩 抽象成分谱：${compDesc}
+                        </div>
+                        <button class="restart-btn" id="restartTestBtn">🔄 重新测评（再次释怀） 🔄</button>
+                        <p style="margin-top: 18px; font-size: 0.75rem; color:#a67c52;">* 本测试基于《新三国》职场心理学 · 最终解释权归关羽之歌所有</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.innerHTML = html;
+        const restartBtn = document.getElementById('restartTestBtn');
+        if (restartBtn) {
+            restartBtn.addEventListener('click', () => {
+                // 重置所有
+                currentIndex = 0;
+                userSelections = new Array(QUESTIONS.length).fill(null);
+                showResult = false;
+                render();
+            });
+        }
+    }
+
+    function renderQuestion() {
+        const q = QUESTIONS[currentIndex];
+        const selectedIdx = userSelections[currentIndex];
+        const answeredCount = userSelections.filter(v => v !== null).length;
+        const progressPercent = (answeredCount / QUESTIONS.length) * 100;
+
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const isSelected = (selectedIdx === idx);
+            const selectedClass = isSelected ? 'selected' : '';
+            const prefixLetter = String.fromCharCode(65 + idx);
+            optionsHtml += `
+                <div class="option ${selectedClass}" data-opt-index="${idx}">
+                    <span class="option-prefix">${prefixLetter}</span>
+                    <span>${opt.text}</span>
+                </div>
+            `;
+        });
+
+        const isLast = currentIndex === QUESTIONS.length - 1;
+
+        const html = `
+            <div class="progress-panel">
+                <span class="q-counter">第 ${currentIndex+1} / ${QUESTIONS.length} 题</span>
+                <div class="progress-bar-container">
+                    <div class="progress-fill" style="width: ${progressPercent}%;"></div>
+                </div>
+                <span class="answered-note">已完成 ${answeredCount} 题</span>
+            </div>
+            <div class="quiz-area">
+                <div class="question-text">${q.text}</div>
+                <div class="options-list" id="optionsContainer">
+                    ${optionsHtml}
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>◀ 上一题</button>
+                    ${!isLast ? 
+                        `<button class="nav-btn primary" id="nextBtn">下一题 ▶</button>` : 
+                        `<button class="nav-btn primary" id="submitBtn">📊 生成测评报告 📊</button>`
+                    }
+                </div>
+            </div>
+        `;
+
+        container.innerHTML = html;
+
+        // 绑定选项点击
+        const optDivs = document.querySelectorAll('.option');
+        optDivs.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.optIndex);
+                userSelections[currentIndex] = idx;
+                renderQuestion();  // 刷新高亮
+            });
+        });
+
+        // 上一题
+        const prevBtn = document.getElementById('prevBtn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderQuestion();
+                }
+            });
+        }
+
+        // 下一题
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (userSelections[currentIndex] === null) {
+                    alert("请先选择一项后再继续（测评需完整填写）");
+                    return;
+                }
+                if (currentIndex < QUESTIONS.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                }
+            });
+        }
+
+        // 提交按钮
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', () => {
+                if (userSelections[currentIndex] === null) {
+                    alert("请先完成当前题目再提交报告");
+                    return;
+                }
+                const allAnswered = userSelections.every(idx => idx !== null);
+                if (!allAnswered) {
+                    alert("您还有题目未完成，请返回答完所有20题再生成报告（科学严谨）");
+                    return;
+                }
+                showResult = true;
+                render();
+            });
+        }
+    }
+
+    // 初始化渲染
+    render();
+</script>
+</body>
+</html>
